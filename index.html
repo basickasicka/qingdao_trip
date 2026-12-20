@@ -1246,13 +1246,20 @@
       { id: "c4", group: "서류 · 수하물", text: "여권(유효기간 6개월 이상) 및 항공·숙소 내역 저장", done: false },
       { id: "c5", group: "서류 · 수하물", text: "보조배터리 기내 휴대 및 용량 확인", done: false },
       { id: "c6", group: "방한 · 생활", text: "방풍 외투·목도리·핫팩 (겨울 해풍 대비)", done: false },
-      { id: "c7", group: "방한 · 생활", text: "개인 상비약·물티슈·휴대용 휴지", done: false }
+      { id: "c7", group: "방한 · 생활", text: "개인 상비약·물티슈·휴대용 휴지", done: false },
+      { id: "c8", group: "숙소 · 체크인 · 조식", text: "숙소 체크인 마감 00:00 — SC4616이 1시간 이상 지연되면 출발 전 트립닷컴 채팅·호텔 프런트로 늦은 체크인 연락", done: false },
+      { id: "c9", group: "숙소 · 체크인 · 조식", text: "조식 불포함 — 아침용 간식·커피(편의점 등) 준비, Day 4는 09:00 출발 전 grab-and-go", done: false }
     ];
 
     let checklistItems = [];
     try {
       const savedList = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKLIST));
-      checklistItems = Array.isArray(savedList) && savedList.length > 0 ? savedList : DEFAULT_CHECKLIST.slice();
+      if (Array.isArray(savedList) && savedList.length > 0) {
+        const missingDefaults = DEFAULT_CHECKLIST.filter((d) => !savedList.some((i) => i.id === d.id));
+        checklistItems = missingDefaults.length > 0 ? savedList.concat(missingDefaults) : savedList;
+      } else {
+        checklistItems = DEFAULT_CHECKLIST.slice();
+      }
     } catch (e) {
       checklistItems = DEFAULT_CHECKLIST.slice();
     }
@@ -1670,7 +1677,7 @@
         label: "Day 1 · 12/31(목)",
         title: "12월 31일 (목) · 밤 도착 및 연말 카운트다운",
         meta: "SC4616 20:20 ICN T1 → 20:55 TAO · 5·4 광장 연말 야경",
-        notice: "<strong>확정 항공: SC4616 인천 T1 20:20 → 자오둥(TAO) 20:55(현지, 1시간 35분).</strong> 입국심사·수하물 수취(40~60분) + 택시 60~75분을 거쳐 숙소 체크인은 약 22:30~23:00 예상입니다. 기존 17:30 카이하이 저녁은 20:55 도착 편으로는 불가능해 Day 1에서 제외하고 심야 실내 바로 대체했습니다 — 카이하이는 '맛집·카페' 탭의 예비 맛집으로 유지됩니다.",
+        notice: "<strong>확정 항공: SC4616 인천 T1 20:20 → 자오둥(TAO) 20:55(현지, 1시간 35분).</strong> 입국심사·수하물 수취(40~60분) + 택시 60~75분을 거쳐 숙소 체크인은 약 22:30~23:00 예상입니다(숙소 체크인 마감 00:00 — SC4616이 1시간 이상 지연되면 출발 전 트립닷컴 채팅이나 호텔 프런트로 늦은 체크인을 미리 알리세요). 기존 17:30 카이하이 저녁은 20:55 도착 편으로는 불가능해 Day 1에서 제외하고 심야 실내 바로 대체했습니다 — 카이하이는 '맛집·카페' 탭의 예비 맛집으로 유지됩니다.",
         mealSumCny: 135,
         ticketSumCny: 0,
         items: [
@@ -1734,7 +1741,7 @@
         label: "Day 2 · 1/1(금)",
         title: "1월 1일 (금) · 신년 구시가지 & 독일 건축",
         meta: "성 미카엘 성당 · 독일 총독부 · 신호산 · 맥주펍",
-        notice: "<strong>1/1(금) 元旦 — 중국 신정 연휴 첫날(1/1~1/3, 3일).</strong> 독일 총독부 옛터 박물관은 비수기(11~3월) 09:00~17:00 · 입장 마감 16:30이며 월요일 휴관이지만, 1/1은 금요일·공휴일이라 정상 개관 예상입니다. 사전 예약 필수는 아니지만 실명제라 여권을 지참하고 공식 위챗(青岛德国总督楼旧址博物馆) 또는 현장 QR·매표창구에서 발권하세요(비수기 13¥, 성수기 20¥). 연휴 인파에 대비해 11:15~11:30 도착 권장, 출발 전 공식 공지로 당일 개관 재확인(0532-82868838 / 0532-82962573).",
+        notice: "<strong>1/1(금) 元旦 — 중국 신정 연휴 첫날(1/1~1/3, 3일).</strong> 독일 총독부 옛터 박물관은 비수기(11~3월) 09:00~17:00 · 입장 마감 16:30이며 월요일 휴관이지만, 1/1은 금요일·공휴일이라 정상 개관 예상입니다. 사전 예약 필수는 아니지만 실명제라 여권을 지참하고 공식 위챗(青岛德国总督楼旧址博物馆) 또는 현장 QR·매표창구에서 발권하세요(비수기 13¥, 성수기 20¥). 연휴 인파에 대비해 11:15~11:30 도착 권장, 출발 전 공식 공지로 당일 개관 재확인(0532-82868838 / 0532-82962573).<br/><strong>조식 불포함:</strong> 호텔 조식이 없으니 10:00 성당 이동 전에 근처 편의점이나 카페에서 아침을 간단히 해결하세요.",
         mealSumCny: 280,
         ticketSumCny: 13,
         items: [
@@ -1835,6 +1842,7 @@
         label: "Day 3 · 1/2(토)",
         title: "1월 2일 (토) · 팔대관 해안 & 완샹청 실내",
         meta: "바닐라 커피 · 팔대관 · 명가딤섬 · 완샹청 · 하이디라오",
+        notice: "<strong>조식 불포함:</strong> 호텔 조식이 없으니 10:30 바닐라 커피 이동 전에 근처 편의점·카페에서 간단히 아침을 해결하거나, 첫 일정인 바닐라 커피에서 커피와 가벼운 베이커리로 브런치를 대신하세요.",
         mealSumCny: 420,
         ticketSumCny: 0,
         items: [
@@ -1938,7 +1946,7 @@
         label: "Day 4 · 1/3(일)",
         title: "1월 3일 (일) · 이른 잔교(선택) & SC4613 출국",
         meta: "SC4613 12:00 TAO → 14:25 ICN T1 · 09:00 호텔 출발 마감",
-        notice: "<strong>1/3(일) SC4613: 자오둥(TAO) 12:00 → 인천(ICN T1) 14:25(한국 시각, 1시간 25분).</strong> 시내→자오둥 공항 약 60km·차 60~75분 + 국제선 체크인 마감 11:10경(출발 50분 전, 공항·산둥항공 안내)을 역산하면 <strong>호텔 출발 마감 09:00</strong>입니다. 여유 있게 08:45~08:50 디디 호출 권장(공항 10:00~10:10 도착, 출발 2시간 전 확보). 잔교는 07:30~08:20 짧게 다녀오거나 생략하세요.",
+        notice: "<strong>1/3(일) SC4613: 자오둥(TAO) 12:00 → 인천(ICN T1) 14:25(한국 시각, 1시간 25분).</strong> 시내→자오둥 공항 약 60km·차 60~75분 + 국제선 체크인 마감 11:10경(출발 50분 전, 공항·산둥항공 안내)을 역산하면 <strong>호텔 출발 마감 09:00</strong>입니다. 여유 있게 08:45~08:50 디디 호출 권장(공항 10:00~10:10 도착, 출발 2시간 전 확보). 잔교는 07:30~08:20 짧게 다녀오거나 생략하세요.<br/><strong>조식 불포함 · 체크아웃:</strong> 전날 근처 편의점에서 빵·커피 등 grab-and-go 간식을 사두거나 호텔 로비에서 빠르게 커피를 들고, 체크아웃(12:00 이전)은 09:00 출발 전에 프런트에서 마치세요.",
         mealSumCny: 65,
         ticketSumCny: 10,
         items: [
@@ -2571,7 +2579,7 @@
                   </div>
                   <div class="spec-cell">
                     <div class="spec-label">지하철 이동</div>
-                    <div class="spec-value">8호선 → 3호선 환승 · 약 75분 · 약 8¥</div>
+                    <div class="spec-value">8호선 → 3호선 환승 · 약 75분 · 약 8¥<br/>호텔 최근접역: 푸산숴(浮山所)역 440m · 2호선</div>
                   </div>
                   <div class="spec-cell">
                     <div class="spec-label">12/31 공항 도착 권장</div>
@@ -2588,17 +2596,36 @@
               </div>
 
               <div class="spec-panel" style="margin-top: 14px;">
-                <h3 class="spec-panel-title">숙소 · 홀리데이 인 칭다오 시티 센터</h3>
-                <p class="spec-panel-sub">시난구 중심 · 완샹청·5·4 광장 접근성 양호</p>
+                <h3 class="spec-panel-title">숙소 · 홀리데이 인 칭다오 시티 센터 바이 IHG</h3>
+                <p class="spec-panel-sub">青岛中心假日酒店 · 시난구 중심 · 완샹청·5·4 광장 접근성 양호</p>
                 <div class="spec-grid">
                   <div class="spec-cell">
-                    <div class="spec-label">영문 호텔명</div>
-                    <div class="spec-value">Holiday Inn Qingdao City Centre</div>
+                    <div class="spec-label">호텔명</div>
+                    <div class="spec-value">홀리데이 인 칭다오 시티 센터 바이 IHG<br/>Holiday Inn Qingdao City Centre</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-label">체크인</div>
+                    <div class="spec-value">14:00 ~ 00:00 (체크인 마감 자정)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-label">체크아웃</div>
+                    <div class="spec-value">12:00 이전</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-label">객실 · 식사</div>
+                    <div class="spec-value">홀리데이 슈페리어룸 킹 · 식사(조식) 불포함 · 무료 Wi-Fi</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-label">가까운 지하철역</div>
+                    <div class="spec-value">푸산숴(浮山所)역 도보 약 440m · 지하철 2호선</div>
                   </div>
                   <div class="spec-cell">
                     <div class="spec-label">주요 동선 거리</div>
                     <div class="spec-value">완샹청 차 약 7분 · 5·4 광장 도보 약 20분</div>
                   </div>
+                </div>
+                <div class="day-notice">
+                  <strong>체크인 마감 00:00.</strong> 12/31 SC4616은 20:55 자오둥 도착 후 입국심사·수하물·택시 포함 약 22:30~23:00 숙소 도착 예상이라 체크인 마감 전 여유 있게 도착합니다. SC4616이 1시간 이상 지연되면 출발 전 트립닷컴 채팅이나 호텔 프런트로 늦은 체크인을 미리 알리세요.
                 </div>
                 <div class="card-actions" style="margin-top: 12px;">
                   <a href="${gmapUrl("Holiday Inn Qingdao City Centre", "ChIJwR_5E1gQljURj9jW0w6CIZQ")}" target="_blank" rel="noopener noreferrer" class="btn-primary">구글맵</a>
