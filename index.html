@@ -357,6 +357,25 @@
       color: var(--muted);
     }
 
+    /* Day / Panel Notice */
+    .day-notice {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background-color: var(--surface-soft);
+      border-left: 3px solid var(--primary);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .day-notice strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .spec-panel .day-notice {
+      margin: 12px 0 0;
+    }
+
     /* Property-Style Cards Grid */
     .cards-grid {
       display: grid;
@@ -1649,46 +1668,46 @@
       {
         day: "day1",
         label: "Day 1 · 12/31(목)",
-        title: "12월 31일 (목) · 입국 및 연말 카운트다운",
-        meta: "산둥항공 SC4616 · 5·4 광장 연말 야경",
+        title: "12월 31일 (목) · 밤 도착 및 연말 카운트다운",
+        meta: "SC4616 20:20 ICN T1 → 20:55 TAO · 5·4 광장 연말 야경",
+        notice: "<strong>확정 항공: SC4616 인천 T1 20:20 → 자오둥(TAO) 20:55(현지, 1시간 35분).</strong> 입국심사·수하물 수취(40~60분) + 택시 60~75분을 거쳐 숙소 체크인은 약 22:30~23:00 예상입니다. 기존 17:30 카이하이 저녁은 20:55 도착 편으로는 불가능해 Day 1에서 제외하고 심야 실내 바로 대체했습니다 — 카이하이는 '맛집·카페' 탭의 예비 맛집으로 유지됩니다.",
         mealSumCny: 135,
         ticketSumCny: 0,
         items: [
           {
             id: "d1-1",
-            time: "14:30",
-            badge: "도착·이동",
+            time: "20:20",
+            badge: "출국·도착",
             rating: "4.7",
             theme: "airport",
-            title: "자오둥 공항 → 시내 이동",
+            title: "SC4616 인천 T1 20:20 → 자오둥 20:55",
             blogQuery: "칭다오 자오둥 공항 시내 이동 후기",
             cnName: "青岛胶东国际机场",
-            sub: "공항 → 홀리데이 인 칭다오 시티 센터",
-            desc: "입국 심사 후 디디 택시(약 55분) 또는 지하철 8호선→3호선 환승으로 시내 숙소로 이동합니다.",
-            prevDist: "공항 도착 기준",
-            hotelDist: "약 52km · 차 55분",
-            costText: "교통 이동 구간 (예산 교통 항목 반영)",
+            sub: "인천(ICN T1) → 칭다오 자오둥(TAO) · 1시간 35분 · 현지 시각",
+            desc: "12/31(목) 20:20 인천 T1 출발(공항 18:20~18:30 도착 권장) → 20:55 자오둥 공항 도착. 입국심사·수하물 수취 후 디디 택시(약 60~75분, 115~140¥) 또는 지하철 8호선→3호선(약 75분, 8¥)으로 숙소 이동, 약 22:30~23:00 체크인 예상입니다.",
+            prevDist: "인천 T1 20:20 출발",
+            hotelDist: "약 60km · 차 60~75분",
+            costText: "디디 택시 약 115~140¥ (약 22,425~27,300원) · 지하철 약 8¥",
             gmapQuery: "Qingdao Jiaodong International Airport",
             gmapPlaceId: "ChIJ8bwuVEXZlTUR8dGZg9vL000",
             amapQuery: "青岛胶东国际机场"
           },
           {
             id: "d1-2",
-            time: "17:30",
-            badge: "저녁·해물",
-            rating: "4.8",
-            theme: "seafood",
-            title: "카이하이 (개해 · 신잔루점)",
-            blogQuery: "칭다오 카이하이 후기",
-            cnName: "开海 新湛路2号",
-            sub: "정갈한 해산물 요리 · 칭다오 맥주",
-            desc: "깔끔한 실내 매장에서 해산물 요리와 볶음·탕 메뉴를 칭다오 맥주와 함께 곁들이는 저녁 식사입니다.",
-            prevDist: "숙소서 차 10분",
-            hotelDist: "약 3.1km · 차 10분",
-            costText: "예상 식비·주류: 135¥~ (약 26,325원~) · 게·새우 추가 시 180~230¥",
-            gmapQuery: "开海红岛海鲜虾水饺",
-            gmapPlaceId: "ChIJSeA7e2sQljURrQHHAqlVG7k",
-            amapQuery: "开海 新湛路2号"
+            time: "22:45",
+            badge: "심야·실내 바",
+            rating: "4.7",
+            theme: "beer",
+            title: "FIFTY-TWO Penthouse Bar (52号顶楼酒吧)",
+            blogQuery: "칭다오 피프티투 펜트하우스 바 후기",
+            cnName: "52号顶楼酒吧 东海西路52号兴源大厦32F-33F",
+            sub: "32~33층 실내 바 · 5·4 광장 야경 · 익일 03:00까지",
+            desc: "숙소 체크인 후 차 7분(약 1.5km) 거리의 32~33층 루프탑 실내 바. 5·4 광장 레이저쇼와 항구 야경을 따뜻한 실내에서 즐기고, 23:10 전후로 도보 약 20분 거리의 5·4 광장 카운트다운에 합류하거나 바에서 야경을 보며 연말을 보냅니다. 건물 30층 환승 엘리베이터 이용, 구글맵 위치가 부정확할 수 있어 고덕지도 '52号顶楼酒吧' 검색 권장. 피곤하면 숙소 1층 大堂尊吧(08:00~23:00, 생맥주)로 대체 가능.",
+            prevDist: "숙소 체크인 후 차 7분",
+            hotelDist: "약 1.5km · 차 7분",
+            costText: "예상 바·안주: 100~135¥ (약 19,500~26,325원) · 인당 약 102~110¥ · 영업 13:00~익일 03:00(바 19:00~03:00)",
+            gmapQuery: "FIFTY-TWO Penthouse Bar Qingdao",
+            amapQuery: "52号顶楼酒吧"
           },
           {
             id: "d1-3",
@@ -1700,9 +1719,9 @@
             blogQuery: "칭다오 54광장 야경 후기",
             cnName: "五四广场",
             sub: "해안 산책로 · 연말 카운트다운 스팟",
-            desc: "자정 전후 인파·교통 통제로 디디 호출이 어려울 수 있어 숙소까지 도보 복귀(약 20분)가 가장 안전합니다.",
-            prevDist: "카이하이서 차 8분",
-            hotelDist: "약 1.8km · 도보 20분",
+            desc: "숙소에서 도보 약 20분(차 7분)으로 5·4 광장 카운트다운에 합류. 자정 전후 인파·교통 통제로 디디 호출이 어려울 수 있어 숙소까지 도보 복귀(약 20분)가 가장 안전합니다. 한밤 해풍 대비 방풍 필수.",
+            prevDist: "숙소서 도보 20분 / 차 7분",
+            hotelDist: "약 1.4km · 도보 21분",
             costText: "입장료: 무료 (0¥) · 한밤 해풍 대비 방풍 필수",
             gmapQuery: "五四广场",
             gmapPlaceId: "ChIJdzmp_mgQljUR5UIziIYzMpk",
@@ -1715,8 +1734,9 @@
         label: "Day 2 · 1/1(금)",
         title: "1월 1일 (금) · 신년 구시가지 & 독일 건축",
         meta: "성 미카엘 성당 · 독일 총독부 · 신호산 · 맥주펍",
+        notice: "<strong>1/1(금) 元旦 — 중국 신정 연휴 첫날(1/1~1/3, 3일).</strong> 독일 총독부 옛터 박물관은 비수기(11~3월) 09:00~17:00 · 입장 마감 16:30이며 월요일 휴관이지만, 1/1은 금요일·공휴일이라 정상 개관 예상입니다. 사전 예약 필수는 아니지만 실명제라 여권을 지참하고 공식 위챗(青岛德国总督楼旧址博物馆) 또는 현장 QR·매표창구에서 발권하세요(비수기 13¥, 성수기 20¥). 연휴 인파에 대비해 11:15~11:30 도착 권장, 출발 전 공식 공지로 당일 개관 재확인(0532-82868838 / 0532-82962573).",
         mealSumCny: 280,
-        ticketSumCny: 25,
+        ticketSumCny: 13,
         items: [
           {
             id: "d2-1",
@@ -1746,10 +1766,10 @@
             blogQuery: "칭다오 독일 총독부 옛터 박물관 후기",
             cnName: "青岛德国总督楼旧址博物馆",
             sub: "근대 건축 인테리어 · 역사 전시",
-            desc: "고풍스러운 석조 건축과 실내 목공·장식 디테일을 차분하게 둘러볼 수 있는 실내 코스입니다.",
+            desc: "고풍스러운 석조 건축과 실내 목공·장식 디테일을 차분하게 둘러볼 수 있는 실내 코스. 元旦 연휴 첫날이라 11:15~11:30 입장 권장(16:30 입장 마감).",
             prevDist: "도보 15~20분 / 차 5분",
             hotelDist: "약 5.8km · 차 17분",
-            costText: "입장료: 유료 약 25¥ (약 4,875원)",
+            costText: "입장료: 비수기 13¥ (약 2,535원) · 성수기 20¥",
             gmapQuery: "Qingdao German Zongdulou Former Site",
             gmapPlaceId: "ChIJQdDnbuUPljURj-WPQkR4ocA",
             amapQuery: "青岛德国总督楼旧址博物馆"
@@ -1916,22 +1936,23 @@
       {
         day: "day4",
         label: "Day 4 · 1/3(일)",
-        title: "1월 3일 (일) · 잔교 바다(선택) & 출국 이동",
-        meta: "귀국편 시간에 따라 선택 진행 · 산둥항공 SC4613",
+        title: "1월 3일 (일) · 이른 잔교(선택) & SC4613 출국",
+        meta: "SC4613 12:00 TAO → 14:25 ICN T1 · 09:00 호텔 출발 마감",
+        notice: "<strong>1/3(일) SC4613: 자오둥(TAO) 12:00 → 인천(ICN T1) 14:25(한국 시각, 1시간 25분).</strong> 시내→자오둥 공항 약 60km·차 60~75분 + 국제선 체크인 마감 11:10경(출발 50분 전, 공항·산둥항공 안내)을 역산하면 <strong>호텔 출발 마감 09:00</strong>입니다. 여유 있게 08:45~08:50 디디 호출 권장(공항 10:00~10:10 도착, 출발 2시간 전 확보). 잔교는 07:30~08:20 짧게 다녀오거나 생략하세요.",
         mealSumCny: 65,
         ticketSumCny: 10,
         items: [
           {
             id: "d4-1",
-            time: "10:00",
-            badge: "선택·해안산책",
+            time: "07:30",
+            badge: "선택·이른 산책",
             rating: "4.7",
             theme: "pier",
-            title: "잔교 (잔차오) 해안 산책 (선택)",
+            title: "잔교 (잔차오) 이른 해안 산책 (선택)",
             blogQuery: "칭다오 잔교 회란각 후기",
             cnName: "栈桥",
-            sub: "바다 위 회란각 · 겨울 갈매기",
-            desc: "귀국편 SC4613 출발 시각에 여유가 있을 때만 들르는 선택 동선이며, 촉박하면 체크아웃 후 바로 공항으로 이동합니다.",
+            sub: "바다 위 회란각 · 겨울 갈매기 · 07:30~08:20 한정",
+            desc: "12:00 출발편 기준 09:00까지 호텔 출발 마감이라 잔교는 07:30~08:20 짧게 다녀오거나 생략 권장. 겨울 이른 아침 해풍이 차가우니 방풍 준비 필수.",
             prevDist: "숙소서 차 18분",
             hotelDist: "약 6.6km · 차 18분",
             costText: "산책 무료(0¥) · 선택: 회란각 상층 약 10¥",
@@ -1941,18 +1962,18 @@
           },
           {
             id: "d4-2",
-            time: "11:30",
-            badge: "공항 이동·귀국",
+            time: "09:00",
+            badge: "공항 이동·출발 마감",
             rating: "4.7",
             theme: "airport",
-            title: "자오둥 공항 이동 & SC4613 귀국",
+            title: "09:00 호텔 출발 → 자오둥 공항 · SC4613 12:00",
             blogQuery: "칭다오 자오둥 공항 출국 후기",
             cnName: "青岛胶东国际机场",
-            sub: "시내 → 공항 이동 · 인천 출국",
-            desc: "디디 택시(약 55~65분) 또는 지하철로 자오둥 공항으로 이동해 귀국 수속을 진행합니다.",
-            prevDist: "잔교서 차 55분",
-            hotelDist: "숙소서 약 52km",
-            costText: "출국 전 간식·커피 여유 예산: 65¥ (약 12,675원)",
+            sub: "SC4613 자오둥(TAO) 12:00 → 인천(ICN T1) 14:25 (한국 시각)",
+            desc: "09:00까지 반드시 호텔 출발(08:45~08:50 디디 호출 권장). 택시 약 60~75분 또는 지하철 8호선→3호선 약 75~90분. 10:00~10:10 공항 도착 후 국제선 체크인(마감 11:10경·출발 50분 전) → 보안검색 → 12:00 출발. 최근 운항 기준 SC4613 체크인 카운터 F07~F11(당일 공항 안내 우선). 09:00 이후 출발은 지연·수속 대기 시 탑승 위험.",
+            prevDist: "호텔 출발 마감 09:00",
+            hotelDist: "약 60km · 차 60~75분",
+            costText: "출국 전 간식·커피 여유 예산: 65¥ (약 12,675원) · 택시 약 115~140¥",
             gmapQuery: "Qingdao Jiaodong International Airport",
             gmapPlaceId: "ChIJ8bwuVEXZlTUR8dGZg9vL000",
             amapQuery: "青岛胶东国际机场"
@@ -1975,7 +1996,7 @@
         blogQuery: "칭다오 카이하이 후기",
         cnName: "开海 新湛路2号",
         sub: "정갈한 해산물 요리 · 칭다오 맥주",
-        desc: "매장이 깔끔하고 해산물 조리 완성도가 높아 첫날 저녁이나 해물 식사로 추천합니다.",
+        desc: "매장이 깔끔하고 해산물 조리 완성도가 높아 다른 날 저녁이나 점심 해물 식사 대안으로 추천합니다(SC4616 20:55 도착으로 Day 1 17:30 저녁은 불가).",
         costText: "예상 식비·주류: 135~230¥ (약 26,325~44,850원)",
         gmapQuery: "开海红岛海鲜虾水饺",
         gmapPlaceId: "ChIJSeA7e2sQljURrQHHAqlVG7k",
@@ -2303,6 +2324,22 @@
         gmapPlaceId: MIXC_PLACE_ID,
         gmapLabel: "구글맵(완샹청)",
         amapQuery: "好利来 青岛万象城店"
+      },
+      {
+        id: "p-cafe-sub-5",
+        cat: "cafe",
+        tier: "sub",
+        badge: "예비 심야 · 루프탑 바",
+        rating: "4.7",
+        theme: "beer",
+        title: "FIFTY-TWO Penthouse Bar (52号顶楼酒吧)",
+        blogQuery: "칭다오 피프티투 펜트하우스 바 후기",
+        cnName: "52号顶楼酒吧 东海西路52号兴源大厦32F-33F",
+        sub: "32~33층 실내 바 · 5·4 광장 야경 · 익일 03:00까지",
+        desc: "숙소에서 차 7분. 5·4 광장 레이저쇼를 따뜻한 실내에서 보거나 연말 카운트다운 후 심야 한 잔 코스로 좋습니다. 30층 경유 환승 엘리베이터, 구글맵 위치 부정확 가능 → 고덕지도 52号顶楼酒吧 검색 권장.",
+        costText: "인당 약 102~110¥ (약 19,890~21,450원) · 영업 13:00~익일 03:00(바 19:00~03:00)",
+        gmapQuery: "FIFTY-TWO Penthouse Bar Qingdao",
+        amapQuery: "52号顶楼酒吧"
       }
     ];
 
@@ -2442,6 +2479,7 @@
                 <h2 class="section-title">${dayObj.title}</h2>
                 <span class="section-meta">${dayObj.meta}</span>
               </div>
+              ${dayObj.notice ? `<div class="day-notice">${dayObj.notice}</div>` : ""}
               <div class="subtotal-strip">
                 <div><strong>일자 식비·주류 합계:</strong> ${dayObj.mealSumCny}¥ (${mealKrw})</div>
                 <div class="subtotal-sub">${ticketNote}</div>
@@ -2521,20 +2559,31 @@
                 <div class="spec-grid">
                   <div class="spec-cell">
                     <div class="spec-label">출국편 (12/31 목)</div>
-                    <div class="spec-value">SC4616 · 인천(ICN) → 칭다오 자오둥(TAO)</div>
+                    <div class="spec-value">SC4616 · 인천(ICN) T1 20:20 → 자오둥(TAO) 20:55 (현지) · 1시간 35분</div>
                   </div>
                   <div class="spec-cell">
                     <div class="spec-label">귀국편 (1/3 일)</div>
-                    <div class="spec-value">SC4613 · 칭다오 자오둥(TAO) → 인천(ICN)</div>
+                    <div class="spec-value">SC4613 · 자오둥(TAO) 12:00 → 인천(ICN) T1 14:25 (한국) · 1시간 25분</div>
                   </div>
                   <div class="spec-cell">
                     <div class="spec-label">디디 택시 (추천)</div>
-                    <div class="spec-value">약 55~65분 · 약 115~140¥ · 짐 이동 편리</div>
+                    <div class="spec-value">약 60~75분 · 약 115~140¥ · 짐 이동 편리</div>
                   </div>
                   <div class="spec-cell">
                     <div class="spec-label">지하철 이동</div>
                     <div class="spec-value">8호선 → 3호선 환승 · 약 75분 · 약 8¥</div>
                   </div>
+                  <div class="spec-cell">
+                    <div class="spec-label">12/31 공항 도착 권장</div>
+                    <div class="spec-value">18:20~18:30 인천 T1 (국제선 2시간 전)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-label">1/3 호텔 출발 마감</div>
+                    <div class="spec-value">09:00 (SC4613 12:00 · 체크인 마감 11:10경)</div>
+                  </div>
+                </div>
+                <div class="day-notice">
+                  <strong>예약 화면 기준 확정 시각(현지 시간).</strong> 12/31 SC4616은 20:55 자오둥 도착 후 입국심사·수하물·택시 포함 약 22:30~23:00 숙소 도착 예상. 1/3 SC4613은 12:00 출발 — 국제선 체크인 마감 11:10경(출발 50분 전)이므로 <strong>09:00까지 호텔 출발</strong>. 최근 운항 참고: SC4613 체크인 카운터 F07~F11(당일 공항 안내 우선).
                 </div>
               </div>
 
@@ -2649,7 +2698,7 @@
               <div class="breakdown-row">
                 <div>
                   <span class="breakdown-name">유료 입장권 · 선택 관람</span>
-                  <span class="breakdown-note">독일 총독부 25¥ + 잔교 회란각 선택 10¥</span>
+                  <span class="breakdown-note">독일 총독부 13¥ + 잔교 회란각 선택 10¥</span>
                 </div>
                 <div class="breakdown-vals">
                   <span class="breakdown-krw" id="valTicketKrw">${formatKrw(b.baseTicketCny, b.rate)}</span>
