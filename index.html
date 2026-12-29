@@ -860,117 +860,6 @@
       min-height: 38px;
     }
 
-    /* Budget & FX Layout */
-    .budget-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      margin-top: var(--s-md);
-    }
-
-    @media (min-width: 1024px) {
-      .budget-layout {
-        grid-template-columns: 1.35fr 0.95fr;
-        align-items: start;
-      }
-    }
-
-    .rating-hero {
-      text-align: center;
-      padding: 20px 14px;
-      border-bottom: 1px solid var(--hairline-soft);
-      margin-bottom: 16px;
-    }
-
-    .rating-wreath-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .rating-big-num {
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (min-width: 744px) {
-      .rating-big-num {
-        font-size: 50px;
-      }
-    }
-
-    .rating-tagline {
-      margin-top: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .rating-sub {
-      margin-top: 3px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .breakdown-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--hairline-soft);
-      font-size: 14px;
-    }
-
-    .breakdown-name {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .breakdown-note {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 2px;
-    }
-
-    .breakdown-vals {
-      text-align: right;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .breakdown-krw {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .breakdown-cny {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .reservation-card {
-      background-color: var(--canvas);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      box-shadow: var(--shadow-float);
-      padding: 18px;
-    }
-
-    .card-divider {
-      height: 1px;
-      background-color: var(--hairline-soft);
-      margin: 16px 0;
-    }
-
     .field-group {
       margin-bottom: 12px;
     }
@@ -999,43 +888,6 @@
     .text-input:focus {
       border: 2px solid var(--ink);
       padding: 8px 11px;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 44px;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--hairline-soft);
-      font-size: 14px;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .fee-alert {
-      margin-top: 8px;
-      padding: 11px 12px;
-      border-radius: var(--r-sm);
-      background-color: var(--surface-soft);
-      border-left: 3px solid var(--primary);
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-
-    .fee-alert.is-over {
-      border-left-color: var(--error);
-      color: var(--error);
     }
 
     /* Checklist */
@@ -1486,7 +1338,7 @@
 </head>
 <body>
   <!-- Offline Status Banner -->
-  <div class="offline-banner" role="status">오프라인 상태입니다. 저장된 일정·예산·체크리스트가 표시됩니다.</div>
+  <div class="offline-banner" role="status">오프라인 상태입니다. 저장된 일정·체크리스트가 표시됩니다.</div>
 
   <!-- Slim Sticky Top Navigation -->
   <header class="top-nav">
@@ -1500,7 +1352,6 @@
         <button type="button" class="nav-tab is-active" data-tab="schedule" onclick="switchTab('schedule')">일정</button>
         <button type="button" class="nav-tab" data-tab="places" onclick="switchTab('places')">맛집·카페</button>
         <button type="button" class="nav-tab" data-tab="info" onclick="switchTab('info')">항공·숙소</button>
-        <button type="button" class="nav-tab" data-tab="budget" onclick="switchTab('budget')">예산·환율</button>
         <button type="button" class="nav-tab" data-tab="checklist" onclick="switchTab('checklist')">체크리스트</button>
         <button type="button" class="nav-tab" data-tab="outfit" onclick="switchTab('outfit')">옷차림</button>
       </nav>
@@ -1575,28 +1426,15 @@
        ========================================================= */
     const EXCHANGE_RATE = 195;
     const STORAGE_KEY_CHECKLIST = "qingdao_2026_27_checklist_v1";
-    const STORAGE_KEY_BUDGET_OPT = "qingdao_2026_27_budget_opt_v2";
+    const VALID_TABS = ["schedule", "places", "info", "checklist", "outfit"];
+    const DEFAULT_TAB = "schedule";
     let svgUid = 0;
 
     const state = {
-      tab: "schedule",
+      tab: DEFAULT_TAB,
       dayFilter: "all",
-      placeFilter: "all",
-      budgetOpts: {
-        includeYunshang: true,
-        includeDidi: true,
-        extraCny: 250,
-        payCheckCny: 220,
-        customRate: EXCHANGE_RATE
-      }
+      placeFilter: "all"
     };
-
-    try {
-      const savedOpt = JSON.parse(localStorage.getItem(STORAGE_KEY_BUDGET_OPT));
-      if (savedOpt) {
-        state.budgetOpts = Object.assign(state.budgetOpts, savedOpt);
-      }
-    } catch (e) {}
 
     const DEFAULT_CHECKLIST = [
       { id: "c1", group: "결제 · 통신 · 앱", text: "알리페이 / 위챗페이 해외카드 등록 및 실명인증", done: false },
@@ -1630,12 +1468,6 @@
       } catch (e) {}
     }
 
-    function saveBudgetOpts() {
-      try {
-        localStorage.setItem(STORAGE_KEY_BUDGET_OPT, JSON.stringify(state.budgetOpts));
-      } catch (e) {}
-    }
-
     /* =========================================================
        URL & Utility Helpers
        ========================================================= */
@@ -1652,7 +1484,7 @@
       return `https://uri.amap.com/search?query=${encodeURIComponent(query)}`;
     }
 
-    function formatKrw(cny, rate = state.budgetOpts.customRate || EXCHANGE_RATE) {
+    function formatKrw(cny, rate = EXCHANGE_RATE) {
       return Math.round(cny * rate).toLocaleString("ko-KR") + "원";
     }
 
@@ -3982,10 +3814,15 @@
     /* =========================================================
        Navigation & Filter Rendering
        ========================================================= */
+    function normalizeTab(tabName) {
+      return VALID_TABS.includes(tabName) ? tabName : DEFAULT_TAB;
+    }
+
     function switchTab(tabName) {
-      state.tab = tabName;
+      const tab = normalizeTab(tabName);
+      state.tab = tab;
       document.querySelectorAll(".nav-tab").forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.tab === tabName);
+        btn.classList.toggle("is-active", btn.dataset.tab === tab);
       });
       const tabsEl = document.querySelector(".nav-tabs");
       const activeBtn = tabsEl && tabsEl.querySelector(".nav-tab.is-active");
@@ -4334,204 +4171,6 @@
     }
 
     /* =========================================================
-       Budget & Live FX / 200¥ Fee Checker (Focus-Preserving)
-       ========================================================= */
-    function calculateBudgetTotals() {
-      const rate = Number(state.budgetOpts.customRate) > 0 ? Number(state.budgetOpts.customRate) : EXCHANGE_RATE;
-      const mealCny = SCHEDULE_DAYS.reduce((acc, d) => acc + d.mealSumCny, 0);
-      const baseTicketCny = SCHEDULE_DAYS.reduce((acc, d) => acc + d.ticketSumCny, 0);
-      const yunshangCny = state.budgetOpts.includeYunshang ? 120 : 0;
-      const didiCny = state.budgetOpts.includeDidi ? 300 : 0;
-      const extraCny = Math.max(0, Number(state.budgetOpts.extraCny) || 0);
-
-      const totalCny = mealCny + baseTicketCny + yunshangCny + didiCny + extraCny;
-      const totalKrw = Math.round(totalCny * rate);
-
-      return { rate, mealCny, baseTicketCny, yunshangCny, didiCny, extraCny, totalCny, totalKrw };
-    }
-
-    function getFeeAlertHtml(payCny, rate) {
-      const feeApplies = payCny > 200;
-      const feeCny = feeApplies ? payCny * 0.03 : 0;
-      const finalKrw = Math.round((payCny + feeCny) * rate);
-      return {
-        isOver: feeApplies,
-        html: feeApplies
-          ? `200¥ 초과 건: 해외카드 3% 수수료(${feeCny.toFixed(1)}¥) 반영 시 예상 결제액은 <strong>${finalKrw.toLocaleString("ko-KR")}원</strong>입니다.`
-          : `200¥ 이하 건: 3% 수수료 면제 구간입니다. 예상 결제액은 <strong>${Math.round(payCny * rate).toLocaleString("ko-KR")}원</strong>입니다.`
-      };
-    }
-
-    function renderBudgetTab() {
-      const b = calculateBudgetTotals();
-      const payVal = Math.max(0, Number(state.budgetOpts.payCheckCny) || 0);
-      const fee = getFeeAlertHtml(payVal, b.rate);
-
-      return `
-        <section aria-label="예산 및 환율 계산기">
-          <div class="budget-layout">
-            <div>
-              <div class="rating-hero">
-                <div class="rating-wreath-wrap">
-                  <svg width="26" height="34" viewBox="0 0 28 36" fill="none" stroke="#222222" stroke-width="1.6" aria-hidden="true">
-                    <path d="M22 4C12 8 7 17 9 31" />
-                    <path d="M18 8l4 2M15 13l5 2M13 19l5 2M12 25l5 1" />
-                  </svg>
-                  <span class="rating-big-num" id="heroTotalKrw">${b.totalKrw.toLocaleString("ko-KR")}원</span>
-                  <svg width="26" height="34" viewBox="0 0 28 36" fill="none" stroke="#222222" stroke-width="1.6" aria-hidden="true">
-                    <path d="M6 4C16 8 21 17 19 31" />
-                    <path d="M10 8l-4 2M13 13l-5 2M15 19l-5 2M16 25l-5 1" />
-                  </svg>
-                </div>
-                <div class="rating-tagline">현지 예상 지출 <span id="heroTotalCny">${b.totalCny.toLocaleString("ko-KR")}¥</span></div>
-                <div class="rating-sub">성인 1인 · 3박 4일 일정 식비·주류·입장권·교통 기준</div>
-              </div>
-
-              <div class="breakdown-row">
-                <div>
-                  <span class="breakdown-name">일정 식사 · 주류 · 카페 합계</span>
-                  <span class="breakdown-note">Day 1(135¥) + Day 2(310¥) + Day 3(380¥) + Day 4(65¥)</span>
-                </div>
-                <div class="breakdown-vals">
-                  <span class="breakdown-krw" id="valMealKrw">${formatKrw(b.mealCny, b.rate)}</span>
-                  <span class="breakdown-cny">${b.mealCny}¥</span>
-                </div>
-              </div>
-
-              <div class="breakdown-row">
-                <div>
-                  <span class="breakdown-name">유료 입장권 (내부 관람·전망대 포함)</span>
-                  <span class="breakdown-note">독일 총독부 13¥ + 성 미카엘 성당 10¥ + 신호산 회전전망대 10¥</span>
-                </div>
-                <div class="breakdown-vals">
-                  <span class="breakdown-krw" id="valTicketKrw">${formatKrw(b.baseTicketCny, b.rate)}</span>
-                  <span class="breakdown-cny">${b.baseTicketCny}¥</span>
-                </div>
-              </div>
-
-              <div class="breakdown-row">
-                <div>
-                  <span class="breakdown-name">운상해천 전망대 (선택)</span>
-                  <span class="breakdown-note" id="valYunshangNote">${state.budgetOpts.includeYunshang ? "포함됨" : "제외됨"}</span>
-                </div>
-                <div class="breakdown-vals">
-                  <span class="breakdown-krw" id="valYunshangKrw">${formatKrw(b.yunshangCny, b.rate)}</span>
-                  <span class="breakdown-cny" id="valYunshangCny">${b.yunshangCny}¥</span>
-                </div>
-              </div>
-
-              <div class="breakdown-row">
-                <div>
-                  <span class="breakdown-name">디디 택시 · 시내 이동</span>
-                  <span class="breakdown-note" id="valDidiNote">${state.budgetOpts.includeDidi ? "공항·시내 이동 포함" : "제외됨"}</span>
-                </div>
-                <div class="breakdown-vals">
-                  <span class="breakdown-krw" id="valDidiKrw">${formatKrw(b.didiCny, b.rate)}</span>
-                  <span class="breakdown-cny" id="valDidiCny">${b.didiCny}¥</span>
-                </div>
-              </div>
-
-              <div class="breakdown-row">
-                <div>
-                  <span class="breakdown-name">추가 예비비 (직접 입력)</span>
-                  <span class="breakdown-note">해산물 추가·기념품·간식 여유분</span>
-                </div>
-                <div class="breakdown-vals">
-                  <span class="breakdown-krw" id="valExtraKrw">${formatKrw(b.extraCny, b.rate)}</span>
-                  <span class="breakdown-cny" id="valExtraCny">${b.extraCny}¥</span>
-                </div>
-              </div>
-            </div>
-
-            <aside class="reservation-card" aria-label="예산 옵션 및 200위안 수수료 계산기">
-              <div style="font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 10px;">여행 예산 옵션</div>
-
-              <label class="checkbox-row">
-                <span>운상해천 전망대 포함 (+120¥)</span>
-                <input type="checkbox" ${state.budgetOpts.includeYunshang ? "checked" : ""} onchange="toggleBudgetOpt('includeYunshang', this.checked)" />
-              </label>
-
-              <label class="checkbox-row" style="margin-bottom: 12px;">
-                <span>디디 택시 · 시내 이동 포함 (+300¥)</span>
-                <input type="checkbox" ${state.budgetOpts.includeDidi ? "checked" : ""} onchange="toggleBudgetOpt('includeDidi', this.checked)" />
-              </label>
-
-              <div class="field-group">
-                <label class="field-label" for="fxRateInput">적용 환율 (1¥ 당 원화)</label>
-                <input type="number" id="fxRateInput" class="text-input" value="${b.rate}" min="100" max="400" step="1" oninput="updateBudgetValuesLive()" />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="extraCnyInput">총예산 추가 예비비 (CNY ¥)</label>
-                <input type="number" id="extraCnyInput" class="text-input" value="${b.extraCny}" min="0" step="10" oninput="updateBudgetValuesLive()" />
-              </div>
-
-              <div class="card-divider"></div>
-
-              <div style="font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 8px;">단건 결제 200¥ 수수료 판독기</div>
-              <div class="field-group" style="margin-bottom: 6px;">
-                <label class="field-label" for="payCheckCnyInput">알리페이·위챗페이 1회 결제 금액 (총예산 미반영)</label>
-                <input type="number" id="payCheckCnyInput" class="text-input" value="${payVal}" min="0" step="5" oninput="updateFeeCheckerLive()" />
-              </div>
-
-              <div class="fee-alert ${fee.isOver ? "is-over" : ""}" id="feeAlertBox">${fee.html}</div>
-            </aside>
-          </div>
-        </section>
-      `;
-    }
-
-    function updateBudgetDisplayOnly() {
-      const b = calculateBudgetTotals();
-      const setText = (id, text) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
-      };
-      setText("heroTotalKrw", b.totalKrw.toLocaleString("ko-KR") + "원");
-      setText("heroTotalCny", b.totalCny.toLocaleString("ko-KR") + "¥");
-      setText("valMealKrw", formatKrw(b.mealCny, b.rate));
-      setText("valTicketKrw", formatKrw(b.baseTicketCny, b.rate));
-      setText("valYunshangKrw", formatKrw(b.yunshangCny, b.rate));
-      setText("valYunshangCny", b.yunshangCny + "¥");
-      setText("valYunshangNote", state.budgetOpts.includeYunshang ? "포함됨" : "제외됨");
-      setText("valDidiKrw", formatKrw(b.didiCny, b.rate));
-      setText("valDidiCny", b.didiCny + "¥");
-      setText("valDidiNote", state.budgetOpts.includeDidi ? "공항·시내 이동 포함" : "제외됨");
-      setText("valExtraKrw", formatKrw(b.extraCny, b.rate));
-      setText("valExtraCny", b.extraCny + "¥");
-    }
-
-    function updateFeeCheckerLive() {
-      const payEl = document.getElementById("payCheckCnyInput");
-      const rateEl = document.getElementById("fxRateInput");
-      const box = document.getElementById("feeAlertBox");
-      if (!payEl || !box) return;
-      const payVal = Math.max(0, Number(payEl.value) || 0);
-      const rate = rateEl && Number(rateEl.value) > 0 ? Number(rateEl.value) : state.budgetOpts.customRate;
-      state.budgetOpts.payCheckCny = payVal;
-      saveBudgetOpts();
-      const fee = getFeeAlertHtml(payVal, rate);
-      box.classList.toggle("is-over", fee.isOver);
-      box.innerHTML = fee.html;
-    }
-
-    function updateBudgetValuesLive() {
-      const rateEl = document.getElementById("fxRateInput");
-      const extraEl = document.getElementById("extraCnyInput");
-      if (rateEl) state.budgetOpts.customRate = Number(rateEl.value) > 0 ? Number(rateEl.value) : EXCHANGE_RATE;
-      if (extraEl) state.budgetOpts.extraCny = Math.max(0, Number(extraEl.value) || 0);
-      saveBudgetOpts();
-      updateBudgetDisplayOnly();
-      updateFeeCheckerLive();
-    }
-
-    function toggleBudgetOpt(key, val) {
-      state.budgetOpts[key] = val;
-      saveBudgetOpts();
-      updateBudgetDisplayOnly();
-    }
-
-    /* =========================================================
        Checklist Renderer & Actions
        ========================================================= */
     function renderChecklistTab() {
@@ -4770,18 +4409,23 @@
        ========================================================= */
     function renderMain() {
       const main = document.getElementById("appMain");
-      if (state.tab === "schedule") {
-        main.innerHTML = renderScheduleTab();
-      } else if (state.tab === "places") {
+      const tab = normalizeTab(state.tab);
+      if (tab !== state.tab) {
+        state.tab = tab;
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.tab === tab);
+        });
+      }
+      if (tab === "places") {
         main.innerHTML = renderPlacesTab();
-      } else if (state.tab === "info") {
+      } else if (tab === "info") {
         main.innerHTML = renderFlightHotelTab();
-      } else if (state.tab === "budget") {
-        main.innerHTML = renderBudgetTab();
-      } else if (state.tab === "checklist") {
+      } else if (tab === "checklist") {
         main.innerHTML = renderChecklistTab();
-      } else if (state.tab === "outfit") {
+      } else if (tab === "outfit") {
         main.innerHTML = renderOutfitTab();
+      } else {
+        main.innerHTML = renderScheduleTab();
       }
     }
 
@@ -4844,7 +4488,7 @@
 
     function updateQuickFx() {
       const cny = Math.max(0, Number(document.getElementById("quickCnyInput").value) || 0);
-      const rate = state.budgetOpts.customRate || EXCHANGE_RATE;
+      const rate = EXCHANGE_RATE;
       const krw = Math.round(cny * rate);
       const feeNote = cny > 200 ? ` · 200¥ 초과 3% 수수료 적용 시 ${Math.round(cny * 1.03 * rate).toLocaleString("ko-KR")}원` : "";
       document.getElementById("quickFxOutput").textContent = `${cny.toLocaleString("ko-KR")}¥ → ${krw.toLocaleString("ko-KR")}원${feeNote}`;
@@ -4864,6 +4508,7 @@
     });
 
     // Initialize App
+    state.tab = normalizeTab(state.tab);
     syncNetworkStatus();
     renderFilterStrip();
     renderMain();
